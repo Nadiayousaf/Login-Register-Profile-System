@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="profile-page">
+
+<div class="profile-card">
+
+    <div class="avatar">
+        <i class="fa-regular fa-user"></i>
+    </div>
+
+    <h2 id="welcomeText">Hello!</h2>
+
+    <div class="info-text">
+        Click the pencil icon next to any field to edit
+    </div>
+
+    <div class="field-label">USERNAME</div>
+
+    <div class="input-row">
+        <input id="username">
+
+        <button class="icon-btn">
+            <i class="fa-solid fa-pencil"></i>
+        </button>
+    </div>
+
+    <div class="field-label">EMAIL ADDRESS</div>
+
+    <div class="input-row">
+        <input id="email">
+
+        <button class="icon-btn">
+            <i class="fa-solid fa-pencil"></i>
+        </button>
+    </div>
+
+    <div class="field-label">PASSWORD</div>
+
+    <div class="input-row">
+
+        <input id="password" type="password">
+
+        <button class="icon-btn" onclick="togglePassword()">
+            <i class="fa-regular fa-eye"></i>
+        </button>
+
+        <button class="icon-btn">
+            <i class="fa-solid fa-pencil"></i>
+        </button>
+
+    </div>
+
+    <button class="logout" onclick="logout()">
+        Log Out
+    </button>
+
+</div>
+
+<script>
+
+
+let user = JSON.parse(localStorage.getItem("currentUser"));
+
+if(!user){
+    window.location.href = "login.html";
+}
+else{
+
+    document.getElementById("username").value = user.username;
+    document.getElementById("email").value = user.email;
+    document.getElementById("password").value = user.password;
+
+    document.getElementById("welcomeText").innerText =
+    "Hello, " + user.username + "!";
+}
+
+/* Pencil buttons */
+
+let editButtons = document.querySelectorAll(".icon-btn");
+
+editButtons.forEach(function(btn){
+
+    btn.addEventListener("click", function(){
+
+        let row = btn.parentElement;
+        let input = row.querySelector("input");
+
+        if(input){
+            input.removeAttribute("readonly");
+            input.focus();
+        }
+
+    });
+
+});
+
+/* Password Show Hide */
+
+function togglePassword(){
+
+    let pass = document.getElementById("password");
+
+    if(pass.type === "password"){
+        pass.type = "text";
+    }
+    else{
+        pass.type = "password";
+    }
+}
+
+/* Logout */
+
+function logout(){
+
+    localStorage.removeItem("currentUser");
+
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>
